@@ -15,15 +15,23 @@ const SkillsCard = ({ title, items }: SkillsCardProps) => {
         {title}
       </h4>
       <div className='flex flex-wrap gap-2'>
-        {items?.map((d, i) => (
-          <div 
-            key={i} 
-            className='flex items-center gap-1.5 font-medium text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]'
-          >
-            {d?.Icon && <span className="opacity-70">{d.Icon}</span>}
-            <span>{d?.name}</span>
-          </div>
-        ))}
+        {items?.map((d: any, i: number) => {
+          const iconToRender = d?.Icon ?? d?.icon;
+          const displayName = d?.name ?? d?.title ?? (typeof d === 'string' ? d : '');
+          return (
+            <div 
+              key={i} 
+              className='flex items-center gap-1.5 font-medium text-sm px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]'
+            >
+              {iconToRender && (
+                <span className="opacity-70 flex items-center justify-center shrink-0">
+                  {iconToRender}
+                </span>
+              )}
+              <span>{displayName}</span>
+            </div>
+          );
+        })}
       </div>
     </motion.div>
   );
